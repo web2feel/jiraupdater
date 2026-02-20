@@ -1,0 +1,76 @@
+{
+  "name": "jiraupdater",
+  "displayName": "Jira Daily Auto Logger",
+  "description": "Automatically generate and post daily Jira ticket updates based on local Git activity",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.108.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "jiraupdater.generateUpdate",
+        "title": "Jira Auto Logger: Generate Daily Update"
+      },
+      {
+        "command": "jiraupdater.configureCredentials",
+        "title": "Jira Auto Logger: Configure Credentials"
+      }
+    ],
+    "configuration": {
+      "title": "Jira Daily Auto Logger",
+      "properties": {
+        "jiraupdater.jiraBaseUrl": {
+          "type": "string",
+          "default": "",
+          "description": "The base URL of your self-hosted Jira instance (e.g., https://jira.yourcompany.com)"
+        },
+        "jiraupdater.ticketPattern": {
+          "type": "string",
+          "default": "[A-Z]+-\\d+",
+          "description": "Regex pattern used to extract Jira ticket IDs from commit messages."
+        },
+        "jiraupdater.reminderEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable daily reminder to post Jira update."
+        },
+        "jiraupdater.reminderTime": {
+          "type": "string",
+          "default": "17:30",
+          "description": "Time to show the daily reminder (24-hour format, e.g., '17:30')."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.108.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.54.0"
+  },
+  "dependencies": {
+    "axios": "^1.13.5",
+    "date-fns": "^4.1.0",
+    "simple-git": "^3.31.1"
+  }
+}
